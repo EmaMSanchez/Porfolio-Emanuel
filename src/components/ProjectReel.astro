@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { featured, projectPath } from '../lib/projects';
+interface Props { en: boolean }
+const { en } = Astro.props;
+// Frame the opening flight with two website previews, in a different order from the index.
+const covers: Record<string, { wide?: string; portrait?: string }> = {
+  'dxp-fly': { wide: '/media/toma-hero-poster.webp' },
+  'argentina-at-silicon-valley': { portrait: '/media/argentina-at-silicon-valley-mobile.webp' },
+  cabrales: { wide: '/media/origenes-desktop.webp' },
+  deseado: { wide: '/media/deseado-reel.webp' },
+  'port-school': { portrait: '/media/port-school-mobile.webp' },
+};
+const order = Object.keys(covers);
+const slides = (await featured).toSorted((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+---
+<div class="portal" inert role="group" aria-roledescription={en ? 'carousel' : 'carrusel'}
+  aria-label={en ? 'Featured projects' : 'Proyectos destacados'}>
+  <div class="reel-track" aria-hidden="true">
+    {slides.map(project => {
+      const cover = covers[project.slug];
+      return (
+        <picture data-name={project.name} data-href={projectPath(project.slug, en)} data-slug={project.slug}>
+          {cover?.portrait && <source media="(max-aspect-ratio: 9/10) and (min-height: 43rem)" srcset={cover.portrait} />}
+          <img src={cover?.wide ?? project.image} loading="lazy" decoding="async" fetchpriority="low" alt="" />
+        </picture>
+      );
+    })}
+  </div>
+  <div class="reel-bar">
+    <span class="reel-counter" aria-hidden="true"><b>01</b> / {String(slides.length).padStart(2, '0')}</span>
+    <a class="reel-link" href={projectPath(slides[0].slug, en)}>
+      <span>{slides[0].name}</span><Icon name="external" size={16} />
+    </a>
+    <button type="button" class="reel-prev" aria-label={en ? 'Previous project' : 'Proyecto anterior'}>
+      <Icon name="back" />
+    </button>
+    <button type="button" class="reel-toggle" aria-label={en ? 'Pause slideshow' : 'Pausar carrusel'}
+      data-play={en ? 'Play slideshow' : 'Reproducir carrusel'}>
+      <Icon name="pause" /><Icon name="play" />
+    </button>
+    <button type="button" class="reel-next" aria-label={en ? 'Next project' : 'Proyecto siguiente'}>
+      <Icon name="forward" />
+    </button>
+  </div>
+</div>

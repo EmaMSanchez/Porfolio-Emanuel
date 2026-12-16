@@ -45,19 +45,91 @@ button:disabled { cursor: not-allowed; opacity: .55; }
   min-height: 100svh; position: relative; isolation: isolate; background: var(--color-paper);
 }
 .signature { width: 100%; max-width: 1440px; margin-inline: auto; position: relative; pointer-events: none; }
-.signature picture, .signature img, .signature video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.signature > picture, .signature > picture img, .signature video, .portal { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .signature > :first-child, .signature video { mix-blend-mode: screen; }
 .signature video, .portal { display: none; }
 .introduction { padding-block: var(--space-wide) var(--space-2xl); display: flex; align-items: center; justify-content: space-between; gap: var(--gap-columns); }
 .introduction h1 { font-size: 3rem; max-width: 680px; }
 .introduction p { font-size: 1.25rem; color: var(--color-muted); margin-top: var(--space-sm); max-width: 680px; text-wrap: balance; }
+@media (min-width: 75rem) {
+  .introduction p span { display: block; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .opening.scrub { height: 205svh; }
   .scrub .stage { position: sticky; top: 0; }
   .ready .signature video { display: block; }
   .ready .signature > :first-child { display: none; }
-  .ready .portal { display: block; clip-path: inset(50%); }
-  .portal img { object-fit: cover; border-radius: var(--radius-card); }
+  .ready .portal { display: grid; clip-path: inset(50%); }
+}
+
+/* The square opens onto a strip of work, with the adjacent frames in view. */
+.portal {
+  --bar: 3.5rem;
+  --frame: clamp(40%, calc((100cqh - var(--bar)) * 1.9), 76%);
+  --frame-gap: var(--space-md);
+  container-type: size;
+  grid-template-rows: minmax(0, 1fr) var(--bar);
+  overflow: hidden;
+  background: var(--color-paper);
+  touch-action: pan-y pinch-zoom;
+}
+.portal:not([inert]) { pointer-events: auto; }
+.reel-track { width: var(--frame); margin-inline: auto; position: relative; }
+.reel-track picture {
+  position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-card);
+  transform: translateX(calc((100% + var(--frame-gap)) * var(--offset)));
+  transition: transform .7s cubic-bezier(.32, .72, 0, 1), opacity .7s var(--ease-out);
+  opacity: .42;
+}
+.reel-track picture[data-current] { opacity: 1; }
+.reel-track picture[data-wrap] { transition: none; }
+.reel-track img { width: 100%; height: 100%; object-fit: cover; }
+.reel-track [data-slug="dxp-fly"] img { object-position: 30% center; }
+.reel-track [data-slug="deseado"] img { object-fit: contain; background: var(--deseado-canvas); }
+.reel-track [data-slug="argentina-at-silicon-valley"] img { object-position: 25% center; }
+.reel-bar {
+  display: flex; align-items: center; padding-top: var(--space-sm); gap: var(--space-2xs);
+  width: max(30rem, var(--frame)); margin-inline: auto;
+}
+.reel-counter { white-space: nowrap; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-muted); margin-right: var(--space-md); }
+.reel-counter b { color: var(--color-accent); font-weight: 600; }
+.reel-link {
+  display: inline-flex; align-items: center; gap: var(--space-xs); margin-right: auto;
+  font-weight: 600; font-size: 1.125rem; line-height: 1.75rem; text-wrap: balance;
+}
+.reel-link svg { flex: none; }
+.reel-bar button {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: var(--radius-pill); background: var(--color-paper-2);
+}
+.reel-toggle svg:last-child, .reel-toggle.paused svg:first-child { display: none; }
+.reel-toggle.paused svg:last-child { display: block; }
+/* Extend the link and navigation hit areas over their respective images. */
+.reel-link::before, .reel-prev::before, .reel-next::before {
+  content: ""; position: absolute; top: 0; bottom: var(--bar); width: calc((100% - var(--frame)) / 2);
+}
+.reel-link::before { inset-inline: 0; margin-inline: auto; width: var(--frame); }
+.reel-prev::before { left: 0; }
+.reel-next::before { right: 0; }
+@media (max-aspect-ratio: 4/5) {
+  .portal { --frame: 80%; --frame-gap: var(--space-xs); }
+}
+@media (max-aspect-ratio: 9/10) and (min-height: 43rem) {
+  .reel-track [data-slug="argentina-at-silicon-valley"] img { object-position: left bottom; }
+  .reel-track [data-slug="port-school"] img { object-position: center 20%; }
+}
+@media (max-width: 52rem) {
+  .reel-bar { width: 100%; padding-inline: var(--gutter); gap: 0; }
+  .reel-bar button { background: none; }
+  .reel-link { font-size: var(--text-sm); line-height: 1.25rem; }
+  .reel-counter { margin-right: var(--space-sm); }
+}
+@media (max-width: 24rem) {
+  .reel-counter { display: none; }
+}
+@media (max-height: 34rem) and (orientation: landscape) {
+  .portal { --bar: 44px; }
+  .reel-bar { padding-top: 0; }
 }
 @media (max-width: 73rem) {
   .introduction h1 { font-size: 2.25rem; }

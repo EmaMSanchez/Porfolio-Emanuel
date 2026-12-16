@@ -20,18 +20,22 @@ try {
   const checkLayout = async () => {
     const overflow = await page.evaluate(async () => {
       await document.fonts.ready;
+      if (document.documentElement.scrollWidth > innerWidth) return ['document'];
       return [...document.querySelectorAll('a,button,h1,h2,h3,p,summary,video,img')].filter(el => {
-        const r = el.getBoundingClientRect();
+        // Off-centre slides deliberately extend past the clipped frame. Check its bounds instead.
+        const frame = el.closest('.reel-track picture:not([data-current])')?.closest('.portal');
+        const r = (frame && getComputedStyle(frame).overflowX === 'hidden' ? frame : el).getBoundingClientRect();
         return r.width && (r.left < -1 || r.right > innerWidth + 1);
       }).map(el => `${el.className} ${el.innerText || el.src}`);
     });
     assert.deepEqual(overflow, [], `Overflow at ${page.url()} ${page.viewport().width}: ${overflow}`);
   };
   for (const [width, height, filename] of [[1440, 900, 'horizontal'], [390, 844, 'vertical']]) {
-    await page.setViewport({ width, height });
-    await page.goto(base);
+    await page.setViewport({ width, height, hasTouch: width < 600 });
+    await page.goto(width < 600 ? `${base}/en/` : base);
     await page.waitForSelector('.opening.ready');
     assert.ok((await page.$eval('.signature video', el => el.currentSrc)).endsWith(`${filename}.mp4`));
+    assert.ok(await page.$eval('.portal', el => el.inert));
     await checkLayout();
     await page.evaluate(() => scrollTo(0, innerHeight * .4));
     await page.waitForFunction(() => {
@@ -48,8 +52,41 @@ try {
     await page.evaluate(() => scrollTo(0, innerHeight * 1.05));
     await page.waitForFunction(() => document.querySelector('.signature video').currentTime > 2.3);
     assert.equal(await page.$eval('.portal', el => getComputedStyle(el).clipPath.includes('inset(0%')), true);
+    await page.waitForSelector('.portal:not([inert])');
+    const featured = await page.$$eval('.project-link', links => links.map(a => a.href));
+    const currentProject = () => page.$eval('.reel-link', link => link.href);
+    const first = await currentProject();
+    await page.waitForFunction(url => document.querySelector('.reel-link').href !== url, {}, first);
+    if (width < 600) {
+      const swipe = await page.touchscreen.touchStart(100, 220);
+      await swipe.move(180, 220);
+      await swipe.move(280, 220);
+      await swipe.end();
+      assert.equal(await currentProject(), first);
+      await page.tap('.reel-toggle');
+    } else {
+      await page.click('.reel-toggle');
+    }
+    await page.waitForSelector('.reel-toggle.paused');
+    assert.equal(await page.$eval('.reel-toggle', el => el.getAttribute('aria-label')),
+      width < 600 ? 'Play slideshow' : 'Reproducir carrusel');
+    const shown = [];
+    for (const _ of featured) {
+      await page.$eval('.reel-track', async track => {
+        await track.querySelector('[data-current] img').decode();
+        await Promise.all(track.getAnimations({ subtree: true }).map(a => a.finished));
+      });
+      await checkLayout();
+      shown.push(await currentProject());
+      await page.click('.reel-next');
+    }
+    assert.equal(await currentProject(), shown[0]);
+    assert.deepEqual(new Set(shown), new Set(featured));
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await currentProject(), shown.at(-1));
     await page.evaluate(() => scrollTo(0, 0));
     await page.waitForFunction(() => document.querySelector('.signature video').currentTime < .1);
+    assert.ok(await page.$eval('.portal', el => el.inert));
     if (width < 600) {
       await page.click('.menu-toggle');
       await page.waitForSelector('#mobile-menu', { visible: true });
@@ -67,7 +104,7 @@ try {
     }
     await page.click('summary');
     assert.equal(await page.$eval('details', el => el.open), true);
-    console.log(`${filename}: animated frames, reveal, navigation and FAQ OK`);
+    console.log(`${filename}: animated frames, featured carousel, navigation and FAQ OK`);
   }
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   for (const locale of ['/', '/en/']) {

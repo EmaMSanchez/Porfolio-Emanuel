@@ -1,9 +1,9 @@
 ---
-import { catalogue, galleryPath, projectLabel, projectPath } from '../lib/projects';
+import { featured, galleryPath, projectLabel, projectPath } from '../lib/projects';
 import Icon from './Icon.astro';
 interface Props { en: boolean }
 const { en } = Astro.props;
-const entries = (await catalogue).slice(0, 5);
+const entries = await featured;
 ---
 <section class="container work" id="proyectos" aria-labelledby="projects-title">
   <h2 id="projects-title">{en ? 'Featured projects' : 'Proyectos destacados'}</h2>

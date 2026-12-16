@@ -122,6 +122,7 @@ async function loadProjects(): Promise<Project[]> {
 }
 
 export const catalogue = loadProjects();
+export const featured = catalogue.then(items => items.slice(0, 5));
 export const galleryPath = (en: boolean) => `${en ? '/en' : ''}/proyectos/`;
 export const projectPath = (slug: string, en: boolean) => `${galleryPath(en)}${slug}/`;
 export const projectLabel = (project: Project, en: boolean) =>

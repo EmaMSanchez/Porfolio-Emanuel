@@ -2,30 +2,31 @@
 import Header from './Header.astro';
 import Icon from './Icon.astro';
 import CvLink from './CvLink.astro';
+import ProjectReel from './ProjectReel.astro';
 interface Props { en: boolean }
 const { en } = Astro.props;
 const description = en
-  ? 'I build and secure custom websites, online stores and plugins. I use AI to write code and automate workflows.'
-  : 'Desarrollo y protejo sitios, tiendas y plugins a medida. Uso IA para programar y automatizar procesos.';
+  ? 'I build and secure custom websites, online stores and plugins.'
+  : 'Desarrollo y protejo sitios, tiendas y plugins a medida.';
+const automation = en
+  ? 'I use AI for software development and process automation.'
+  : 'Uso IA en el desarrollo de software y la automatización de procesos.';
 ---
 <section class="hero opening" id="inicio" aria-labelledby="especialidad">
   <div class="stage">
     <Header en={en} home />
-    <div class="signature" aria-hidden="true">
-      <picture>
+    <div class="signature">
+      <picture aria-hidden="true">
         <source media="(max-aspect-ratio: 4/5)" srcset="/media/vertical.webp" />
         <img src="/media/horizontal.webp" width="2048" height="832" fetchpriority="high" alt="" />
       </picture>
-      <video muted playsinline preload="none" poster="/media/horizontal.webp" tabindex="-1"></video>
-      <picture class="portal">
-        <source media="(max-aspect-ratio: 4/5)" srcset="/media/cafe-mobile.webp" />
-        <img width="1440" height="810" src="/media/cafe-desktop.webp" alt="" />
-      </picture>
+      <video aria-hidden="true" muted playsinline preload="none" poster="/media/horizontal.webp" tabindex="-1"></video>
+      <ProjectReel {en} />
     </div>
     <div class="container introduction" id="contenido" tabindex="-1">
       <div>
         <h1 id="especialidad">{en ? 'WordPress and cybersecurity' : 'WordPress y ciberseguridad'}</h1>
-        <p>{description}</p>
+        <p>{description} <span>{automation}</span></p>
       </div>
       <div class="actions">
         <a class="primary" href="#proyectos">{en ? 'View projects' : 'Ver proyectos'} <Icon name="down" /></a>
