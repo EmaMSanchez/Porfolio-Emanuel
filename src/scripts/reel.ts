@@ -92,6 +92,8 @@ export function initReel(portal: HTMLElement) {
   return (open: boolean) => {
     if (portal.inert === !open) return;
     portal.inert = !open;
+    // Once visible, prepare even the offscreen covers for rapid manual navigation.
+    if (open) portal.querySelectorAll('img').forEach(img => img.loading = 'eager');
     schedule();
   };
 }

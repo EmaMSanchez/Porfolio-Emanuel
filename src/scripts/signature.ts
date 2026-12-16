@@ -24,6 +24,8 @@ function setup() {
   still.style.opacity = '';
   portal.style.clipPath = '';
   if (motion.matches || connection?.saveData || !video.canPlayType('video/mp4')) return;
+  // Fetch the first cover while the video loads, before the opening can reveal it.
+  portal.querySelector<HTMLImageElement>('[data-current] img')!.loading = 'eager';
   const filename = portrait.matches ? 'vertical' : 'horizontal';
   video.poster = `/media/${filename}.webp`;
   let target = 0;
