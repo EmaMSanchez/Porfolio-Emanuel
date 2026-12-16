@@ -22,9 +22,7 @@ try {
       await document.fonts.ready;
       if (document.documentElement.scrollWidth > innerWidth) return ['document'];
       return [...document.querySelectorAll('a,button,h1,h2,h3,p,summary,video,img')].filter(el => {
-        // Off-centre slides deliberately extend past the clipped frame. Check its bounds instead.
-        const frame = el.closest('.reel-track picture:not([data-current])')?.closest('.portal');
-        const r = (frame && getComputedStyle(frame).overflowX === 'hidden' ? frame : el).getBoundingClientRect();
+        const r = el.getBoundingClientRect();
         return r.width && (r.left < -1 || r.right > innerWidth + 1);
       }).map(el => `${el.className} ${el.innerText || el.src}`);
     });
@@ -72,12 +70,16 @@ try {
       width < 600 ? 'Play slideshow' : 'Reproducir carrusel');
     const shown = [];
     for (const _ of featured) {
-      await page.$eval('.reel-track', async track => {
+      const visible = await page.$eval('.reel-track', async track => {
         await track.querySelector('[data-current] img').decode();
         await Promise.all(track.getAnimations({ subtree: true }).map(a => a.finished));
+        return [...track.querySelectorAll('picture')]
+          .filter(slide => Number(getComputedStyle(slide).opacity) > 0)
+          .map(slide => new URL(slide.dataset.href, location.href).href);
       });
       await checkLayout();
-      shown.push(await currentProject());
+      assert.deepEqual(visible, [await currentProject()]);
+      shown.push(visible[0]);
       await page.click('.reel-next');
     }
     assert.equal(await currentProject(), shown[0]);

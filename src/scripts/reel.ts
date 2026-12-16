@@ -17,16 +17,9 @@ export function initReel(portal: HTMLElement) {
   }
 
   function move(step: number) {
+    slides[current].removeAttribute('data-current');
     current = (current + step + slides.length) % slides.length;
-    // Recycle the far slide offscreen instead of animating it across the centre.
-    const half = Math.floor(slides.length / 2);
-    slides.forEach((slide, i) => {
-      const offset = (i - current + half + slides.length) % slides.length - half;
-      const previous = Number(slide.style.getPropertyValue('--offset'));
-      slide.toggleAttribute('data-wrap', !step || Math.abs(previous - offset) > 1);
-      slide.toggleAttribute('data-current', offset === 0);
-      slide.style.setProperty('--offset', String(offset));
-    });
+    slides[current].setAttribute('data-current', '');
     link.href = slides[current].dataset.href!;
     name.textContent = slides[current].dataset.name!;
     counter.textContent = String(current + 1).padStart(2, '0');
@@ -92,7 +85,7 @@ export function initReel(portal: HTMLElement) {
   return (open: boolean) => {
     if (portal.inert === !open) return;
     portal.inert = !open;
-    // Once visible, prepare even the offscreen covers for rapid manual navigation.
+    // Once visible, prepare the other covers for rapid manual navigation.
     if (open) portal.querySelectorAll('img').forEach(img => img.loading = 'eager');
     schedule();
   };

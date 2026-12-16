@@ -3,11 +3,11 @@ import Icon from './Icon.astro';
 import { featured, projectPath } from '../lib/projects';
 interface Props { en: boolean }
 const { en } = Astro.props;
-// Frame the opening flight with two website previews, in a different order from the index.
+// Show the flight first, in a different order from the project index.
 const covers: Record<string, { wide?: string; portrait?: string }> = {
   'dxp-fly': { wide: '/media/toma-hero-poster.webp' },
   'argentina-at-silicon-valley': { portrait: '/media/argentina-at-silicon-valley-mobile.webp' },
-  cabrales: { wide: '/media/origenes-desktop.webp' },
+  cabrales: { wide: '/media/cafe-desktop.webp', portrait: '/media/origenes-desktop.webp' },
   deseado: { wide: '/media/deseado-reel.webp' },
   'port-school': { portrait: '/media/port-school-mobile.webp' },
 };
