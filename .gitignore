@@ -1,0 +1,13 @@
+.tools/
+.cache/
+.astro/
+node_modules/
+dist/
+.netlify/
+.env*
+!.env.example
+studio/frames/
+studio/__pycache__/
+*.blend1
+.hallmark/
+.opencode/

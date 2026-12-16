@@ -1,0 +1,47 @@
+---
+/* Hallmark · dismissed 77 · This gallery is a single project index. All nine entries share one list so visitors can compare them directly. */
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Icon from '../../../components/Icon.astro';
+import { catalogue, projectLabel, projectPath } from '../../../lib/projects';
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+}
+const en = Astro.params.lang === 'en';
+const home = en ? '/en/' : '/';
+const entries = await catalogue;
+const title = en ? 'All projects' : 'Todos los proyectos';
+const description = en
+  ? 'Explore my work with WordPress, WooCommerce and React, from online stores to interactive experiences.'
+  : 'Recorré mis proyectos con WordPress, WooCommerce y React, desde tiendas online hasta experiencias interactivas.';
+---
+<Layout {en} title={`${title} | Emanuel Sanchez`} {description}>
+  <Header {en} />
+  <main id="contenido" tabindex="-1" class="container case gallery">
+    <div>
+      <a class="text-link" href={`${home}#proyectos`}><Icon name="back" size={18} />{en ? 'Back to featured projects' : 'Volver a destacados'}</a>
+      <h1>{title}</h1>
+      <ul class="gallery-grid">
+        {entries.map((project, index) =>
+          <li>
+            <a href={projectPath(project.slug, en)}>
+              <img class="project-shot" src={project.image} alt="" width="1200" height="630" loading={index < 3 ? 'eager' : 'lazy'} />
+              <div class="gallery-title">
+                <span>{project.name}<small>{projectLabel(project, en)}</small></span>
+                <Icon name="forward" size={22} />
+              </div>
+            </a>
+          </li>
+        )}
+      </ul>
+    </div>
+    <a class="next-project" href={`${home}seguridad/`}>
+      <span>{en ? 'Case studies' : 'Casos de estudio'}</span>
+      <strong>{en ? 'WordPress security' : 'Seguridad en WordPress'}</strong>
+      <Icon name="forward" size={32} />
+    </a>
+  </main>
+  <Footer {en} />
+</Layout>

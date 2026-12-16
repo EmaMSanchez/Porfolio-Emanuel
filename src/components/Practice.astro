@@ -1,0 +1,100 @@
+---
+import Icon from './Icon.astro';
+import CvLink from './CvLink.astro';
+import { email } from '../lib/projects';
+interface Props { en: boolean }
+const { en } = Astro.props;
+const securityPath = en ? '/en/seguridad/' : '/seguridad/';
+const downloads = [
+  ['woocommerce-sheets.zip', 'WooCommerce Payments Exporter', en ? 'Export orders to Sheets or Excel.' : 'Exportá pedidos a Sheets o Excel.'],
+  ['elementor-download-button.zip', 'Elementor Download Button', en ? 'Customise download buttons.' : 'Personalizá botones de descarga.'],
+  ['chatbot-elementor.zip', en ? 'Chatbot for Elementor' : 'Chatbot para Elementor', en ? 'Add a chat assistant.' : 'Agregá un asistente de chat.'],
+];
+const questions = en ? [
+  ['Can you take over an existing site?', 'Yes. I start with the live site and a list of what you want to change. We agree on priorities before editing anything.'],
+  ['What does a WordPress audit cover?', 'I review access, updates, configuration and custom code. You get a report explaining each risk, its priority and how to address it.'],
+  ['Can I edit the content myself?', 'Yes. I use WordPress for sites and shops or Storyblok for projects with a separate frontend. We decide which fields your team needs to edit.'],
+  ['Do you work with online stores?', 'I work with WooCommerce, from setting up a catalogue to exporting orders for the people who handle them.'],
+  ['When is a custom plugin useful?', 'When an existing plugin does not cover your workflow. I check the alternatives before writing new PHP code.'],
+  ['What do you need for an estimate?', 'Email me your site or a reference, the change you need and your target date. I use that to define the scope and estimate.'],
+] : [
+  ['¿Podés trabajar sobre mi sitio actual?', 'Sí. Primero reviso el sitio y los cambios que necesitás. Acordamos las prioridades antes de modificar nada.'],
+  ['¿Qué incluye una auditoría de WordPress?', 'Reviso accesos, actualizaciones, configuración y código propio. Recibís un informe con cada riesgo, su prioridad y los pasos para corregirlo.'],
+  ['¿Voy a poder editar el contenido?', 'Sí. Uso WordPress para sitios y tiendas o Storyblok cuando la interfaz se desarrolla por separado. Definimos juntos qué campos necesita editar tu equipo.'],
+  ['¿Trabajás con tiendas online?', 'Trabajo con WooCommerce, desde la carga del catálogo hasta la exportación de pedidos para el equipo que los procesa.'],
+  ['¿Cuándo conviene un plugin propio?', 'Cuando las extensiones disponibles no resuelven una tarea de tu equipo. Primero reviso las opciones existentes y después evalúo el desarrollo en PHP.'],
+  ['¿Qué necesitás para presupuestar?', 'Mandame el enlace de tu sitio o una referencia, qué querés cambiar y para cuándo. Con eso puedo definir el alcance y preparar una estimación.'],
+];
+---
+<section class="security" id="seguridad">
+  <div class="container split">
+    <img src="/media/detail.webp" width="1152" height="1152" loading="lazy" alt="" />
+    <div>
+      <h2>{en ? 'I audit and recover WordPress sites' : 'Audito y recupero sitios WordPress'}</h2>
+      <p>{en ? 'I’ve helped Grupo Kelsoft, 1810, IT School and NetKEL strengthen their WordPress security.' : 'Trabajé en seguridad preventiva para Grupo Kelsoft, 1810, IT School y NetKEL.'}</p>
+      <div class="security-links">
+        <a href={securityPath}>
+          <span>{en ? 'Case studies' : 'Casos de estudio'}
+            <small>{en ? 'Malware removal and a WordPress audit.' : 'Limpieza de malware y auditoría de WordPress.'}</small>
+          </span>
+          <Icon name="forward" />
+        </a>
+        <a href={`${securityPath}#investigacion`}>
+          <span>{en ? 'Independent research' : 'Investigación independiente'}
+            <small>{en ? 'Reports to WPScan and NASA’s disclosure programme.' : 'Reportes a WPScan y al programa de la NASA.'}</small>
+          </span>
+          <Icon name="forward" />
+        </a>
+      </div>
+      <a class="outline" href={`mailto:${email}?subject=${encodeURIComponent(en ? 'WordPress audit' : 'Auditoría de WordPress')}`}>
+        {en ? 'Discuss an audit' : 'Consultar por una auditoría'} <Icon name="external" size={17} />
+      </a>
+    </div>
+  </div>
+</section>
+<section class="container plugins" id="recursos">
+  <h2>{en ? 'WordPress resources' : 'Recursos para WordPress'}</h2>
+  <ul>
+    <li>
+      <a href="https://github.com/EmaMSanchez/auditoria-prevencion-mitigacion-WordPress">
+        <strong>WordPress Security Toolkit</strong>
+        <span>{en ? '7 Bash scripts for auditing, hardening and incident response.' : '7 scripts de Bash para auditorías, hardening y respuesta a incidentes.'}</span>
+        <span class="text-link">{en ? 'View on GitHub' : 'Ver en GitHub'} <Icon name="external" /></span>
+      </a>
+    </li>
+    {downloads.map(([file, name, summary]) =>
+      <li>
+        <a href={`/descargas/${file}`} download>
+          <strong>{name}</strong>
+          <span>{summary}</span>
+          <span class="text-link">{en ? 'Download ZIP' : 'Descargar ZIP'} <Icon name="cv" /></span>
+        </a>
+      </li>
+    )}
+  </ul>
+</section>
+<section id="perfil" class="container split profile">
+  <div>
+    <h2>Emanuel Martín Sánchez</h2>
+    <p>{en ? 'I work in IT at SADAIC. I co-founded Arx Data, where I lead WordPress security.' : 'Trabajo en Sistemas en SADAIC. Cofundé Arx Data, donde lidero la seguridad de WordPress.'}</p>
+    <p>{en ? 'At 1810 Web Design I build PHP plugins and audit websites.' : 'En 1810 Web Design desarrollo plugins en PHP y audito sitios.'}</p>
+    <p>{en ? 'I ranked first in my 2024 cybersecurity course at Coderhouse.' : 'En 2024 obtuve el primer puesto en Ciberseguridad en Coderhouse.'}</p>
+    <div class="actions">
+      <CvLink {en} variant="outline" />
+      <a class="text-link" href={`${securityPath}#formacion`}>{en ? 'Training' : 'Ver formación'} <Icon name="forward" size={16} /></a>
+      <a class="text-link" href="https://www.linkedin.com/in/emanuel-sanchez-dev/">LinkedIn <Icon name="external" size={16} /></a>
+    </div>
+  </div>
+  <img src="/media/emanuel-sanchez.webp" width="640" height="640" loading="lazy" alt="Emanuel Martín Sánchez" />
+</section>
+<section class="container split questions">
+  <h2>{en ? 'Before we start' : 'Antes de empezar'}</h2>
+  <div>
+    {questions.map(([question, answer]) =>
+      <details name="questions">
+        <summary>{question}<span aria-hidden="true"></span></summary>
+        <p>{answer}</p>
+      </details>
+    )}
+  </div>
+</section>

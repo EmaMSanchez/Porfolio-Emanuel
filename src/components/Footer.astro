@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import { email } from '../lib/projects';
+interface Props { en: boolean; home?: boolean }
+const { en, home = false } = Astro.props;
+const start = home ? '#inicio' : en ? '/en/' : '/';
+---
+<footer id="contacto">
+  <div class="container">
+    <h2>{en ? 'Let’s talk' : 'Hablemos'}</h2>
+    <div class="mailbox">
+      <a href={`mailto:${email}`}>{email}</a>
+      <button type="button" hidden class="copy" aria-label={en ? 'Copy email' : 'Copiar correo'}>
+        <Icon name="copy" /><Icon name="check" />
+      </button>
+      <span class="copy-status" role="status"></span>
+    </div>
+    <div class="footer-links">
+      <a href="tel:+542235189067">+54 223 518 9067</a>
+      <a href="https://github.com/EmaMSanchez">GitHub</a>
+      <a href="https://www.linkedin.com/in/emanuel-sanchez-dev">LinkedIn</a>
+      <a href="https://www.instagram.com/emamsanchez/">Instagram</a>
+      <a href={start} class="text-link">{en ? 'Home' : 'Inicio'} <Icon name={home ? 'up' : 'back'} size={17} /></a>
+    </div>
+  </div>
+</footer>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('.copy')!;
+  const state = document.querySelector<HTMLElement>('.copy-status')!;
+  const en = document.documentElement.lang === 'en';
+  let reset: ReturnType<typeof setTimeout>;
+  if (navigator.clipboard) copy.hidden = false;
+  copy.onclick = async () => {
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(copy.previousElementSibling!.textContent!.trim());
+      copy.classList.add('done');
+      state.textContent = en ? 'Copied' : 'Copiado';
+    } catch {
+      state.textContent = en ? 'Select the address to copy it' : 'Seleccioná el correo para copiarlo';
+    }
+    reset = setTimeout(() => {
+      copy.classList.remove('done');
+      state.textContent = '';
+    }, 2500);
+  };
+</script>

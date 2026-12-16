@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+interface Props { en: boolean; home?: boolean }
+const { en, home = false } = Astro.props;
+const root = home ? '' : en ? '/en/' : '/';
+const other = en ? Astro.url.pathname.slice(3) : '/en' + Astro.url.pathname;
+const links = [
+  ['proyectos', en ? 'Projects' : 'Proyectos'],
+  ['seguridad', en ? 'Security' : 'Seguridad'],
+  ['recursos', en ? 'Resources' : 'Recursos'],
+  ['perfil', en ? 'About me' : 'Sobre mí'],
+].map(([id, label]) => {
+  const active = !home && Astro.url.pathname === `${root}${id}/`;
+  return { label, href: active ? '#contenido' : `${root}#${id}`, active };
+});
+---
+<header class="masthead container">
+  <a class="brand" href={root || '#inicio'} aria-label={en ? 'Emanuel Sanchez, home' : 'Emanuel Sanchez, inicio'}>
+    <svg aria-hidden="true" viewBox="0 0 32 26" width="32" height="26">
+      <path d="M0 0h31l-4 5H0zm0 10h25l-4 5H0zm0 10h19l-4 5H0z" fill="currentColor" />
+      <rect x="23" y="19" width="6" height="6" rx="1" fill="var(--color-accent)" />
+    </svg>
+    Emanuel Sanchez
+  </a>
+  <nav class="main-links" aria-label={en ? 'Main' : 'Principal'}>
+    {links.map(({ label, href, active }) => <a {href} aria-current={active ? 'page' : undefined}>{label}</a>)}
+  </nav>
+  <div class="nav-tools">
+    <a class="language" href={other} lang={en ? 'es' : 'en'} aria-label={en ? 'Español' : 'English'}>
+      <Icon name="globe" size={17} />{en ? 'ES' : 'EN'}
+    </a>
+    <a class="outline" href={`${root}#contacto`}>{en ? 'Get in touch' : 'Hablemos'}</a>
+    <button hidden type="button" class="menu-toggle" aria-label={en ? 'Menu' : 'Menú'} aria-controls="mobile-menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav id="mobile-menu" aria-label={en ? 'Mobile menu' : 'Menú móvil'} hidden>
+    {links.map(({ label, href, active }) => <a {href} aria-current={active ? 'page' : undefined}>{label}</a>)}
+    <a href={`${root}#contacto`}>{en ? 'Get in touch' : 'Hablemos'}</a>
+  </nav>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const menu = document.querySelector<HTMLElement>('#mobile-menu')!;
+  const head = button.closest('header')!;
+  head.classList.add('enhanced');
+  button.hidden = false;
+  function toggle(open: boolean) {
+    menu.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
+  button.onclick = () => toggle(menu.hidden);
+  menu.onclick = () => toggle(false);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !menu.hidden) {
+      toggle(false);
+      button.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!head.contains(event.target as Node)) toggle(false);
+  });
+  head.addEventListener('focusout', event => {
+    if (!head.contains(event.relatedTarget as Node)) toggle(false);
+  });
+  matchMedia('(max-width: 52rem)').addEventListener('change', () => toggle(false));
+</script>

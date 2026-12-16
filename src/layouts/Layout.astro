@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/manrope';
+import '../styles/site.css';
+interface Props {
+  en: boolean;
+  title: string;
+  description: string;
+  image?: string;
+}
+const { en, title, description, image = '/media/emanuel-og.jpg' } = Astro.props;
+const host = import.meta.env.SITE_URL || Astro.url.origin;
+const canonical = new URL(Astro.url.pathname, host);
+const esPath = Astro.url.pathname.replace(/^\/en\//, '/');
+---
+<!doctype html>
+<html lang={en ? 'en' : 'es-AR'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style is:global>html, body { overflow-x: clip; }</style>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Emanuel Sanchez" />
+    <meta name="theme-color" content="#181818" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {import.meta.env.SITE_URL ? <>
+      <link rel="canonical" href={canonical} />
+      <link rel="alternate" hreflang="es" href={new URL(esPath, host)} />
+      <link rel="alternate" hreflang="en" href={new URL('/en' + esPath, host)} />
+    </> : <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={new URL(image, host).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a href="#contenido" class="skip">{en ? 'Skip to content' : 'Ir al contenido'}</a>
+    <slot />
+  </body>
+</html>

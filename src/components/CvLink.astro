@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+interface Props { en: boolean; variant: 'outline' | 'text-link' }
+const { en, variant } = Astro.props;
+const lang = en ? 'en' : 'es';
+---
+<a class={variant} href={`/descargas/Emanuel-Sanchez-CV-${lang.toUpperCase()}.pdf`} hreflang={lang} type="application/pdf" download>
+  {en ? 'Download CV' : 'Descargar CV'} <Icon name="cv" size={18} />
+</a>

@@ -1,0 +1,68 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Icon from '../../../components/Icon.astro';
+import { catalogue, galleryPath, projectPath, type Project } from '../../../lib/projects';
+export async function getStaticPaths() {
+  const entries = await catalogue;
+  return [undefined, 'en'].flatMap(lang => entries.map((item, index) => ({
+    params: { lang, slug: item.slug },
+    props: { item, next: entries[(index + 1) % entries.length] },
+  })));
+}
+interface Props { item: Project; next: Project }
+const en = Astro.params.lang === 'en';
+const { item, next } = Astro.props;
+const reels: Record<string, [string, string, string][]> = {
+  cabrales: [
+    ['cafe-desktop', 'Granos de café cayendo al molino', 'Coffee beans falling into the grinder'],
+    ['super-desktop', 'Café molido cayendo en el paquete', 'Ground coffee filling the pack'],
+    ['origenes-desktop', 'Paquete de Súper Cabrales listo', 'Finished pack of Súper Cabrales'],
+  ],
+  'dxp-fly': [
+    ['toma-hero-poster', 'Atardecer desde la ventanilla del avión', 'Sunset from the aircraft window'],
+    ['flight-cabin-detail', 'Detalle de los asientos de la cabina', 'Close view of the aircraft seats'],
+    ['flight-last-frame', 'Vista del interior de la cabina', 'Wide view of the aircraft cabin'],
+  ],
+};
+const frames = reels[item.slug];
+const school = item.slug === 'port-school';
+const event = item.slug === 'argentina-at-silicon-valley';
+const heading = school ? (en ? 'Development and security' : 'Desarrollo y seguridad')
+  : event ? (en ? 'Team project' : 'Trabajo en equipo') : (en ? 'Development' : 'Desarrollo');
+const intro = en ? item.summary_en : item.summary;
+const body = en ? item.body_en : item.body;
+---
+<Layout {en} title={`${item.name} | Emanuel Sanchez`} description={intro} image={item.image}>
+  <Header {en} />
+  <main id="contenido" class="container case" tabindex="-1">
+    <a href={galleryPath(en)} class="text-link"><Icon name="back" size={18} />{en ? 'All projects' : 'Todos los proyectos'}</a>
+    <h1>{item.name}</h1>
+    <div class="case-intro">
+      <p>{intro}</p>
+      <a href={item.url} class="primary">
+        {frames ? (en ? 'Visit demo' : 'Abrir demo') : (en ? 'Visit site' : 'Visitar sitio')} <Icon name="external" size={18} />
+      </a>
+    </div>
+    {frames ?
+      <video class="film" poster={item.image} controls muted playsinline preload="none" src={`/media/${item.slug}.mp4`} aria-label={en ? `${item.name} scroll animation` : `Animación al recorrer ${item.name}`}></video>
+      : <img class="capture" src={item.image} width="1600" height={event || item.slug === 'portfolio-wordpress' ? 1000 : 726} alt={en ? `${item.name} homepage` : `Portada de ${item.name}`} fetchpriority="high" />}
+    <section class="case-description split">
+      <div>
+        <h2>{heading}</h2>
+        <p>{item.stack}</p>
+      </div>
+      <div>{body.split(/\n+/).map(line => <p>{line}</p>)}</div>
+    </section>
+    {frames && <div class="stills">
+      {frames.map(([file, esAlt, enAlt]) => <img src={`/media/${file}.webp`} width="1280" height="720" alt={en ? enAlt : esAlt} loading="lazy"/>)}
+    </div>}
+    <a class="next-project" href={projectPath(next.slug, en)}>
+      <span>{en ? 'Next project' : 'Siguiente proyecto'}</span>
+      <strong>{next.name}</strong>
+      <Icon name="forward" size={32} />
+    </a>
+  </main>
+  <Footer {en} />
+</Layout>

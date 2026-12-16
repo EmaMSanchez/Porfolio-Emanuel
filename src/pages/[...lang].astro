@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Practice from '../components/Practice.astro';
+import Footer from '../components/Footer.astro';
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+}
+const en = Astro.params.lang === 'en';
+const title = en ? 'Emanuel Sanchez | WordPress and cybersecurity' : 'Emanuel Sanchez | WordPress y ciberseguridad';
+const description = en ? 'Explore websites, stores, custom WordPress plugins and security audits by Emanuel Sanchez.' : 'Conocé los sitios, tiendas, plugins de WordPress y auditorías de seguridad de Emanuel Sanchez.';
+---
+<Layout {en} {title} {description}>
+  <main>
+    <Hero {en} />
+    <Projects {en} />
+    <Practice {en} />
+  </main>
+  <Footer {en} home />
+</Layout>

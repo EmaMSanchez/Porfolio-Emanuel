@@ -1,0 +1,49 @@
+---
+import { catalogue, galleryPath, projectLabel, projectPath } from '../lib/projects';
+import Icon from './Icon.astro';
+interface Props { en: boolean }
+const { en } = Astro.props;
+const entries = (await catalogue).slice(0, 5);
+---
+<section class="container work" id="proyectos" aria-labelledby="projects-title">
+  <h2 id="projects-title">{en ? 'Featured projects' : 'Proyectos destacados'}</h2>
+  <div class="work-body">
+    <div>
+      <ul class="project-index">
+        {entries.map((project, index) =>
+          <li>
+            <a class:list={['project-link', { current: index === 0 }]} href={projectPath(project.slug, en)}>
+              <img src={project.image} width="108" height="76" alt="" loading="lazy" />
+              <span>{project.name}<small>{projectLabel(project, en)}</small></span>
+              <Icon name="forward" size={24} />
+            </a>
+          </li>
+        )}
+      </ul>
+      <a class="outline gallery-link" href={galleryPath(en)}>
+        <Icon name="grid" size={18} /> {en ? 'View all projects' : 'Ver todos los proyectos'}
+      </a>
+    </div>
+    <div class="project-preview">
+      {entries.map((project, index) =>
+        <a class="preview" tabindex="-1" aria-hidden={index !== 0} href={projectPath(project.slug, en)}>
+          <img class="project-shot" src={project.image} alt={project.name} width="1200" height="630" loading="lazy" />
+          <span>{en ? project.summary_en : project.summary}</span>
+          <strong class="text-link">{en ? 'View project' : 'Ver proyecto'} <Icon name="forward" /></strong>
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('.project-link');
+  const previews = document.querySelectorAll<HTMLAnchorElement>('.preview');
+  links.forEach((link, index) => {
+    function select() {
+      links.forEach((item, i) => item.classList.toggle('current', i === index));
+      previews.forEach((preview, i) => preview.setAttribute('aria-hidden', String(i !== index)));
+    }
+    link.addEventListener('pointerenter', select);
+    link.addEventListener('focus', select);
+  });
+</script>

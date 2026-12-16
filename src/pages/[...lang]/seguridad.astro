@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { email } from '../../lib/projects';
+import { securityStudies } from '../../lib/security';
+import '../../styles/security.css';
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+}
+const en = Astro.params.lang === 'en';
+const title = en ? 'WordPress security' : 'Seguridad en WordPress';
+const description = en
+  ? 'WordPress malware removal and security audits by Emanuel Sanchez, with independent reports to WPScan and NASA’s vulnerability disclosure programme.'
+  : 'Casos de eliminación de malware y auditoría de WordPress de Emanuel Sanchez. Investigación independiente y reportes a WPScan y al programa de divulgación de la NASA.';
+const report = `/descargas/Emanuel-Sanchez-${en ? 'WordPress-security' : 'seguridad-WordPress'}.pdf`;
+---
+<Layout {en} title={`${title} | Emanuel Sanchez`} {description}>
+  <Header {en} />
+  <main class="container security-log" id="contenido" tabindex="-1">
+    <div class="log-cover split">
+      <div>
+        <a class="text-link" href={`${en ? '/en' : ''}/#seguridad`}>
+          <Icon name="back" size={18} />{en ? 'Back to portfolio' : 'Volver al portfolio'}
+        </a>
+        <h1>{title}</h1>
+        <p>{en ? 'How I investigated a fake CAPTCHA and prioritised fixes in a security audit.' : 'Cómo investigué un falso CAPTCHA y definí prioridades en una auditoría.'}</p>
+        <nav aria-label={en ? 'On this page' : 'En esta página'}>
+          <a class="text-link" href="#casos">{en ? 'Cases' : 'Casos'} <Icon name="down" size={16} /></a>
+          <a class="text-link" href="#investigacion">{en ? 'Research' : 'Investigación'} <Icon name="down" size={16} /></a>
+          <a class="text-link" href="#formacion">{en ? 'Training' : 'Formación'} <Icon name="down" size={16} /></a>
+        </nav>
+      </div>
+      <img src="/media/detail.webp" width="1152" height="1152" alt="" fetchpriority="high" />
+    </div>
+    <section id="casos" aria-labelledby="study-heading">
+      <div class="print-byline"><strong>Emanuel Martín Sánchez</strong><span>{title}</span></div>
+      <div class="study-heading">
+        <h2 id="study-heading">{en ? 'Case studies' : 'Casos de estudio'}</h2>
+        <a class="outline" download href={report}>
+          {en ? 'Download cases as PDF' : 'Descargar casos en PDF'} <Icon name="cv" size={18} />
+        </a>
+      </div>
+      {securityStudies(en).map(study =>
+        <article class="study split" id={study.id} aria-labelledby={`${study.id}-title`}>
+          <div class="study-count"><strong>{study.count}</strong>{study.caption}</div>
+          <div>
+            <h3 id={`${study.id}-title`}>{study.title}</h3>
+            <p>{study.context}</p>
+            <details>
+              <summary>{study.detail}<span aria-hidden="true"></span></summary>
+              <p>{study.work}</p>
+              <p>{study.outcome}</p>
+            </details>
+          </div>
+        </article>
+      )}
+      <div class="print-byline">
+        <span>{en ? 'Anonymised case summaries' : 'Resúmenes de casos anonimizados'}</span>
+        <a href={`mailto:${email}`}>{email}</a>
+      </div>
+    </section>
+    <section class="log-section" id="investigacion" aria-labelledby="research-heading">
+      <h2 id="research-heading">{en ? 'Independent research' : 'Investigación independiente'}</h2>
+      <div class="disclosures">
+        <article class="log-entry split">
+          <div>
+            <h3>WPScan</h3>
+            <time datetime="2026-11-06">{en ? '6 November 2026' : '6 de noviembre de 2026'}</time>
+          </div>
+          <p>{en ? 'On 4 December, my WordPress plugin report was still awaiting technical validation at low priority, with no CVE assigned.' : 'Al 4 de diciembre, mi reporte sobre un plugin seguía pendiente de validación técnica, con prioridad baja y sin CVE asignado.'}</p>
+        </article>
+        <article class="log-entry split">
+          <div>
+            <h3>NASA VDP</h3>
+            <time datetime="2026-05-22">{en ? '22 May 2026' : '22 de mayo de 2026'}</time>
+          </div>
+          <p>{en ? 'NASA’s Vulnerability Disclosure Program classified my WordPress report as P5 (informational).' : 'El programa de divulgación de la NASA clasificó mi reporte sobre WordPress como P5 (informativo).'}</p>
+        </article>
+      </div>
+    </section>
+    <section class="log-section" id="formacion" aria-labelledby="courses-heading">
+      <h2 id="courses-heading">{en ? 'Security training' : 'Formación en seguridad'}</h2>
+      <div class="training split">
+        <a class="certificate" href="/media/coderhouse-seguridad.webp">
+          <img src="/media/coderhouse-seguridad.webp" width="1280" height="830" loading="lazy" alt={en ? 'Emanuel Sanchez, Coderhouse cybersecurity course, Top 10' : 'Emanuel Sanchez, Ciberseguridad en Coderhouse, Top 10'} />
+          <span class="text-link">{en ? 'View certificate' : 'Ver certificado'} <Icon name="external" size={17} /></span>
+        </a>
+        <div>
+          <h3>Coderhouse</h3>
+          <p>{en ? 'For my 2024 final project, I analysed a simulated ransomware incident and recommended preventive measures.' : 'Proyecto final de 2024: análisis de ransomware en un entorno simulado y recomendaciones preventivas.'}</p>
+          <h3>LinkedIn Learning</h3>
+          <p>{en ? 'Incident monitoring, cybersecurity threats and an introduction to ISO 27000. May 2026.' : 'Monitoreo de incidentes, amenazas e introducción a ISO 27000. Mayo de 2026.'}</p>
+          <h3>BIG school</h3>
+          <p>{en ? 'Cybersecurity and ethical hacking workshops. May 2026.' : 'Jornadas de ciberseguridad y hacking ético. Mayo de 2026.'}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer {en} />
+</Layout>
