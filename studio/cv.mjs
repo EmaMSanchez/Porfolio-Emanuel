@@ -16,8 +16,8 @@ const es = {
   jobs: [
     ['1810 Web Design', 'Consultor principal de WordPress por proyecto', 'ene. 2024 – actualidad',
       'Desarrollo plugins en PHP, adapto diseños de Figma a WordPress y gestiono migraciones y SEO técnico. Audito sitios y colaboro en proyectos con Storyblok como CMS headless.'],
-    ['Grupo Kelsoft / NetKEL Consulting', 'Desarrollo web y e-commerce', 'mar. 2021 – actualidad',
-      'Desarrollo sitios WordPress y asesoro en seguridad y SEO. Desde 2022 automatizo la vinculación de productos de Mercado Libre con IA. Como desarrollador full stack integré APIs REST con JavaScript, Python y .NET.'],
+    ['Grupo Kelsoft / NetKEL Consulting', 'Desarrollador web y de e-commerce', 'mar. 2021 – actualidad',
+      'Desarrollo en WordPress, asesoro en seguridad y SEO y automatizo con IA la vinculación de productos de Mercado Libre. Como desarrollador full stack integré APIs REST con JavaScript, Python y .NET.'],
     ['Arx Data', 'Cofundador y consultor de soporte IT', 'nov. 2023 – actualidad',
       'Brindo soporte a demanda a SADAIC para equipos Windows e incidentes de seguridad. También documenté procesos de recuperación de sitios WordPress.'],
     ['Proyecto Thor', 'Desarrollador WordPress freelance', 'ene. 2023 – ene. 2024',
@@ -29,7 +29,7 @@ const es = {
     ['Recuperación de WordPress', 'Rastreé un falso CAPTCHA hasta la caché. Preservé 70 archivos HTML como evidencia, aislé la caché y verifiqué la integridad de 4 paquetes de plugins. En la prueba final, el aviso dejó de aparecer y pude acceder al panel.'],
     ['Auditoría y prevención', `Prioricé 5 hallazgos (2 de riesgo alto y 3 de riesgo medio) y preparé un plan de remediación. También desarrollé <a href="${links.bash}">7 scripts en Bash</a> para automatizar controles de seguridad en WordPress.`],
     ['Plugins e integraciones', `Creé <a href="${links.plugins}">3 plugins</a>: un exportador de pedidos de WooCommerce a Google Sheets y Excel, un chatbot integrado con la API de Claude y un botón de descarga configurable para Elementor.`],
-    ['Frontend headless', `Reduje un 51&nbsp;% el peso del video de la <a href="${links.cabrales}">demo comercial para Cabrales</a> (de 16,31 a 7,91&nbsp;MB). En <a href="${links.fly}">DXP Fly</a>, mi proyecto personal, sincronicé video y texto con React y GSAP y gestioné el contenido con Storyblok.`],
+    ['Frontend headless', `Reduje un 51&nbsp;% el peso del video de la <a href="${links.cabrales}">demo para Cabrales</a> (de 16,31 a 7,91&nbsp;MB). En mi proyecto <a href="${links.fly}">DXP Fly</a> sincronicé video y texto con React y GSAP, con contenido editable en Storyblok.`],
   ],
   skills: [
     ['WordPress', 'PHP, WooCommerce, Elementor, ACF, Gravity Forms, WP-CLI, MySQL, hooks y filtros.'],
@@ -97,8 +97,8 @@ const styles = `
        margin-bottom: 1.4pt; font: 10.5pt/1.3 Arial, sans-serif; color: #10253c; }
   h3 small { font-size: 9.5pt; white-space: nowrap; color: #42596d; }
   strong { color: #10253c; }
-  article + article { margin-top: 6pt; }
-  .projects p + p { margin-top: 5pt; }
+  article + article { margin-top: 7pt; }
+  .projects p + p { margin-top: 6pt; }
   .lines p + p { margin-top: 2pt; }
 `;
 function template(lang, cv) {
