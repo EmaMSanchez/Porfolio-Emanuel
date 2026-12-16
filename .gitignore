@@ -9,5 +9,16 @@ dist/
 studio/frames/
 studio/__pycache__/
 *.blend1
+studio/direccion.md
+
+# Configuración local, instrucciones y herramientas de diseño.
 .hallmark/
 .opencode/
+opencode.json
+opencode.jsonc
+.agents/
+skills/
+SKILL.md
+AGENTS.md
+.DS_Store
+Thumbs.db

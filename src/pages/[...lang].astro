@@ -9,7 +9,9 @@ export function getStaticPaths() {
 }
 const en = Astro.params.lang === 'en';
 const title = en ? 'Emanuel Sanchez | WordPress and cybersecurity' : 'Emanuel Sanchez | WordPress y ciberseguridad';
-const description = en ? 'Explore websites, stores, custom WordPress plugins and security audits by Emanuel Sanchez.' : 'Conocé los sitios, tiendas, plugins de WordPress y auditorías de seguridad de Emanuel Sanchez.';
+const description = en
+  ? 'Explore Emanuel Sánchez’s WordPress projects, security audits and AI integrations for online stores and customer support.'
+  : 'Emanuel Sánchez desarrolla sitios y plugins de WordPress, audita su seguridad e integra IA en catálogos y asistentes de atención al cliente.';
 ---
 <Layout {en} {title} {description}>
   <main>

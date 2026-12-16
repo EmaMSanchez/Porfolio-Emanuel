@@ -1,14 +1,15 @@
 import { mkdir, copyFile, stat } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import ffmpeg from '@ffmpeg-installer/ffmpeg';
 
 const out = 'public/media';
 await mkdir(out, { recursive: true });
-const originals = process.env.PORTFOLIO_UPLOADS || 'C:/Users/emams/portfolio/wp-content/uploads/2026/02';
-const coffee = process.env.CABRALES_MEDIA || 'D:/Cabrales/public/media';
-const flight = process.env.DXP_MEDIA || 'D:/dxp_hero/my-astro-project/public';
+const originals = process.env.PORTFOLIO_UPLOADS || join(homedir(), 'portfolio/wp-content/uploads/2026/02');
+const coffee = process.env.CABRALES_MEDIA || '../Cabrales/public/media';
+const flight = process.env.DXP_MEDIA || '../dxp_hero/my-astro-project/public';
 const encode = (...args) => execFileSync(ffmpeg.path, ['-loglevel', 'error', '-y', ...args], { stdio: 'inherit' });
 
 async function portfolio() {

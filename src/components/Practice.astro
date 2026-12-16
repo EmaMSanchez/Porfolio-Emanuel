@@ -8,7 +8,7 @@ const securityPath = en ? '/en/seguridad/' : '/seguridad/';
 const downloads = [
   ['woocommerce-sheets.zip', 'WooCommerce Payments Exporter', en ? 'Export orders to Sheets or Excel.' : 'Exportá pedidos a Sheets o Excel.'],
   ['elementor-download-button.zip', 'Elementor Download Button', en ? 'Customise download buttons.' : 'Personalizá botones de descarga.'],
-  ['chatbot-elementor.zip', en ? 'Chatbot for Elementor' : 'Chatbot para Elementor', en ? 'Add a chat assistant.' : 'Agregá un asistente de chat.'],
+  ['chatbot-elementor.zip', en ? 'Chatbot for Elementor' : 'Chatbot para Elementor', en ? 'Answer visitors’ questions with the Claude API.' : 'Respondé consultas en tu sitio con la API de Claude.'],
 ];
 const questions = en ? [
   ['Can you take over an existing site?', 'Yes. I start with the live site and a list of what you want to change. We agree on priorities before editing anything.'],
@@ -31,7 +31,7 @@ const questions = en ? [
     <img src="/media/detail.webp" width="1152" height="1152" loading="lazy" alt="" />
     <div>
       <h2>{en ? 'I audit and recover WordPress sites' : 'Audito y recupero sitios WordPress'}</h2>
-      <p>{en ? 'I’ve helped Grupo Kelsoft (SoyBot, NetKEL and IT School), Captivatar and Aurealis strengthen their WordPress security.' : 'Trabajé en seguridad preventiva para Grupo Kelsoft (SoyBot, NetKEL e IT School), Captivatar y Aurealis.'}</p>
+      <p>{en ? 'I helped Grupo Kelsoft (SoyBot and NetKEL), Captivatar and Aurealis strengthen their WordPress security.' : 'Trabajé en seguridad preventiva para Grupo Kelsoft (SoyBot y NetKEL), Captivatar y Aurealis.'}</p>
       <div class="security-links">
         <a href={securityPath}>
           <span>{en ? 'Case studies' : 'Casos de estudio'}
@@ -41,7 +41,7 @@ const questions = en ? [
         </a>
         <a href={`${securityPath}#investigacion`}>
           <span>{en ? 'Independent research' : 'Investigación independiente'}
-            <small>{en ? 'Reports to WPScan and NASA’s disclosure programme.' : 'Reportes a WPScan y al programa de la NASA.'}</small>
+            <small>{en ? 'Reports accepted by WPScan and NASA.' : 'Reportes aceptados por WPScan y la NASA.'}</small>
           </span>
           <Icon name="forward" />
         </a>
@@ -77,8 +77,8 @@ const questions = en ? [
   <div>
     <h2>Emanuel Martín Sánchez</h2>
     <p>{en ? 'I work in IT at SADAIC. I co-founded Arx Data, where I lead WordPress security.' : 'Trabajo en Sistemas en SADAIC. Cofundé Arx Data, donde lidero la seguridad de WordPress.'}</p>
-    <p>{en ? 'At Grupo Kelsoft I build websites and use AI to automate product matching for Mercado Libre.' : 'En Grupo Kelsoft desarrollo sitios y automatizo con IA la vinculación de productos de Mercado Libre.'}</p>
     <p>{en ? 'At 1810 Web Design I build PHP plugins and audit websites.' : 'En 1810 Web Design desarrollo plugins en PHP y audito sitios.'}</p>
+    <p>{en ? 'At Grupo Kelsoft, I automate product matching for Mercado Libre. I use AI to link each listing to the right catalogue entry.' : 'En Grupo Kelsoft automatizo con IA una tarea para Mercado Libre: vincular cada publicación con el producto correcto del catálogo.'}</p>
     <p>{en ? 'I ranked first in my 2024 cybersecurity course at Coderhouse.' : 'En 2024 obtuve el primer puesto en Ciberseguridad en Coderhouse.'}</p>
     <div class="actions">
       <CvLink {en} variant="outline" />

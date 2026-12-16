@@ -17,7 +17,7 @@ Abrí <http://127.0.0.1:4327/> o <http://127.0.0.1:4327/en/>. El contenido y los
 
 Las herramientas portátiles de `.tools/` son locales y no se descargan al clonar.
 
-En `D:\Portfolio`, hacé doble clic en **Abrir Portfolio.cmd**. Abre el sitio si ya está funcionando o inicia Astro en <http://127.0.0.1:4327/>. Si se abrió una terminal con el servidor, dejala abierta mientras trabajás. El inglés está en `/en/`.
+En la carpeta del proyecto, hacé doble clic en **Abrir Portfolio.cmd**. Abre el sitio si ya está funcionando o inicia Astro en <http://127.0.0.1:4327/>. Si se abrió una terminal con el servidor, dejala abierta mientras trabajás. El inglés está en `/en/`.
 
 **Abrir Blender.cmd** abre la escena horizontal. Para editar otra escena, arrastrá `studio\vertical.blend` o `studio\detail.blend` sobre ese mismo acceso. Con la barra espaciadora se reproduce la animación; F12 renderiza el fotograma actual. La vista inicial es de trabajo, el acabado metálico se calcula con Cycles.
 

@@ -50,7 +50,7 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .signature video, .portal { display: none; }
 .introduction { padding-block: var(--space-wide) var(--space-2xl); display: flex; align-items: center; justify-content: space-between; gap: var(--gap-columns); }
 .introduction h1 { font-size: 3rem; max-width: 680px; }
-.introduction p { font-size: 1.25rem; color: var(--color-muted); margin-top: var(--space-sm); }
+.introduction p { font-size: 1.25rem; color: var(--color-muted); margin-top: var(--space-sm); max-width: 680px; text-wrap: balance; }
 @media (prefers-reduced-motion: no-preference) {
   .opening.scrub { height: 205svh; }
   .scrub .stage { position: sticky; top: 0; }
@@ -90,7 +90,7 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 @media (max-width: 40rem) {
   .introduction { padding-block: var(--space-lg) var(--space-tall); }
   .introduction h1 { max-width: 17ch; font-size: 2.25rem; }
-  .introduction p { font-size: var(--text-md); text-wrap: balance; }
+  .introduction p { font-size: var(--text-md); }
   .primary { padding-inline: var(--space-md); gap: var(--space-xs); }
   .actions { font-size: var(--text-sm); }
   .masthead { padding-top: var(--space-md); }
