@@ -11,6 +11,5 @@ $env:npm_config_prefix = "$root\.tools\npm"
 $env:CUDA_CACHE_PATH = "$root\.cache\cuda"
 $env:OPTIX_CACHE_PATH = "$root\.cache\optix"
 $env:BLENDER_USER_RESOURCES = "$root\.tools\blender-4.5.9-windows-x64\portable"
-$env:HALLMARK_PUPPETEER = $root
 $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 $blender = "$root\.tools\blender-4.5.9-windows-x64\blender.exe"

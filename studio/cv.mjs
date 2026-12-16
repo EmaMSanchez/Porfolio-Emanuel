@@ -27,11 +27,12 @@ const es = {
   ],
   work: [
     ['Recuperación de WordPress', 'Rastreé un falso CAPTCHA hasta la caché. Preservé 70 archivos HTML como evidencia, aislé la caché y verifiqué la integridad de 4 paquetes de plugins. En la prueba final, el aviso dejó de aparecer y pude acceder al panel.'],
-    ['Auditoría y prevención', `Prioricé 5 hallazgos (2 de riesgo alto y 3 de riesgo medio) y preparé un plan de remediación. También desarrollé <a href="${links.bash}">7 scripts en Bash</a> para automatizar controles de seguridad en WordPress.`],
+    ['Auditoría y prevención', `Prioricé 5 hallazgos (2 de riesgo alto y 3 de riesgo medio) y preparé un plan de remediación. También desarrollé <a href="${links.bash}">7 scripts en Bash</a> para automatizar controles de seguridad. Reporté una vulnerabilidad de plugin que WPScan validó y aceptó (CVE por asignar); la NASA también aceptó un reporte sobre WordPress.`],
     ['Plugins e integraciones', `Creé <a href="${links.plugins}">3 plugins</a>: un exportador de pedidos de WooCommerce a Google Sheets y Excel, un chatbot integrado con la API de Claude y un botón de descarga configurable para Elementor.`],
     ['Frontend headless', `Reduje un 51&nbsp;% el peso del video de la <a href="${links.cabrales}">demo para Cabrales</a> (de 16,31 a 7,91&nbsp;MB). En mi proyecto <a href="${links.fly}">DXP Fly</a> sincronicé video y texto con React y GSAP, con contenido editable en Storyblok.`],
   ],
   skills: [
+    ['IA aplicada', 'Automatización de datos, integración de la API de Claude y asistentes conversacionales.'],
     ['WordPress', 'PHP, WooCommerce, Elementor, ACF, Gravity Forms, WP-CLI, MySQL, hooks y filtros.'],
     ['Seguridad y hosting', 'Limpieza de malware, hardening, análisis de logs, Bash, Linux, cPanel y Wordfence.'],
     ['Frontend y herramientas', 'JavaScript, TypeScript, React, Astro, Storyblok, GSAP, Git, Docker y Playwright.'],
@@ -60,11 +61,12 @@ const en = {
   ],
   work: [
     ['WordPress recovery', 'I traced a recurring fake CAPTCHA to cached pages. I preserved 70 HTML files as evidence, isolated the cache and checked the integrity of 4 plugin packages. A final test confirmed that the prompt was gone and the WordPress dashboard was accessible.'],
-    ['Security audits', `I prioritized 5 findings (2 high risk and 3 medium risk) and prepared a remediation plan. I also built <a href="${links.bash}">7 Bash scripts</a> to automate WordPress security checks.`],
+    ['Security audits', `I prioritized 5 findings (2 high risk and 3 medium risk) and prepared a remediation plan. I also built <a href="${links.bash}">7 Bash scripts</a> to automate security checks. I reported a plugin vulnerability that WPScan validated and accepted (CVE pending), and NASA accepted a WordPress report.`],
     ['Plugins and integrations', `I built <a href="${links.plugins}">3 plugins</a>: a WooCommerce order exporter for Google Sheets and Excel, a chatbot that uses the Claude API and a customizable download button for Elementor.`],
     ['Headless frontend', `I reduced video size by 51% (16.31 to 7.91 MB) for a <a href="${links.cabrales}">Cabrales pitch demo</a>. For <a href="${links.fly}">DXP Fly</a>, a personal project, I synchronized video and text with React and GSAP and managed content in Storyblok.`],
   ],
   skills: [
+    ['Applied AI', 'Data automation, Claude API integration and conversational assistants.'],
     ['WordPress', 'PHP, WooCommerce, Elementor, ACF, Gravity Forms, WP-CLI, MySQL, hooks and filters.'],
     ['Security and hosting', 'Malware removal, hardening, log analysis, Bash, Linux, cPanel and Wordfence.'],
     ['Frontend and tools', 'JavaScript, TypeScript, React, Astro, Storyblok, GSAP, Git, Docker and Playwright.'],
@@ -89,7 +91,7 @@ const styles = `
   address { font: 10pt/1.48 Arial, sans-serif; }
   a { color: #005b83; text-underline-offset: 1.7pt; text-decoration-thickness: .55pt; }
   .profile { border-top: 1.5pt solid #0b6189; padding-top: 8pt; margin-top: 8pt; font-size: 11pt; }
-  section { margin-top: 14pt; }
+  section { margin-top: 12pt; }
   h2 { display: flex; align-items: center; gap: 9pt; margin-bottom: 6pt; font-size: 10pt;
        color: #075a80; font-weight: 800; letter-spacing: 1.05pt; text-transform: uppercase; }
   h2::after { content: ''; flex: 1; height: .7pt; background: #b5cbd6; }

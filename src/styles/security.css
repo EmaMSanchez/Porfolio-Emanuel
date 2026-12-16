@@ -1,4 +1,4 @@
-/* Hallmark · Security casebook · existing aluminium and enamel identity */
+/* Casos de seguridad: misma identidad de aluminio y esmalte. */
 .security-log { padding-bottom: var(--section-gap); }
 .log-cover {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

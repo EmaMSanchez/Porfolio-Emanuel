@@ -1,10 +1,4 @@
-/* Hallmark · shape: Portfolio sequence · genre: atmospheric · theme: custom · job: hire · idea: "The last square of Emanuel’s name opens onto his work." · vibe: "machined aluminium and enamel in motion"
- * paper: oklch(19% .005 250) · accent: oklch(74% .173 41) · display: Manrope · body: Manrope · hero: Poster · nav: name and floating index · footer: personal contact · imagery: real product shots · signature: the exploded EMANUEL. lettering from Blender
- * axes: dark/geometric-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, cut the extra playback toolbar so the square leads directly to the work */
-/* Hallmark · hero-review: subagent · ship · 0 findings */
-/* Hallmark · finish-review: subagent · 3 resolved · gap: none */
-/* Hallmark · dismissed 28a · images in Projects and Practice are below the fold, the hero picture is eager with high priority */
+/* Sistema visual: aluminio pulido, carbón y punto naranja. */
 @import url("./tokens.css");
 @import url("./base.css");
 

@@ -4,7 +4,9 @@ import Icon from './Icon.astro';
 import CvLink from './CvLink.astro';
 interface Props { en: boolean }
 const { en } = Astro.props;
-const description = en ? 'I build and secure custom websites, online stores and plugins.' : 'Desarrollo y protejo sitios, tiendas y plugins a medida.';
+const description = en
+  ? 'I build and secure custom websites, stores and plugins. I also integrate AI to automate workflows and build assistants.'
+  : 'Desarrollo y protejo sitios, tiendas y plugins a medida. También integro IA para automatizar procesos y crear asistentes.';
 ---
 <section class="hero opening" id="inicio" aria-labelledby="especialidad">
   <div class="stage">

@@ -8,7 +8,8 @@ interface Props {
   image?: string;
 }
 const { en, title, description, image = '/media/emanuel-og.jpg' } = Astro.props;
-const host = import.meta.env.SITE_URL || Astro.url.origin;
+const site = import.meta.env.SITE_URL || 'https://emanuel-porfolio.netlify.app';
+const host = import.meta.env.PROD ? site : Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, host);
 const esPath = Astro.url.pathname.replace(/^\/en\//, '/');
 ---
@@ -23,7 +24,7 @@ const esPath = Astro.url.pathname.replace(/^\/en\//, '/');
     <meta name="author" content="Emanuel Sanchez" />
     <meta name="theme-color" content="#181818" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {import.meta.env.SITE_URL ? <>
+    {import.meta.env.PROD || import.meta.env.SITE_URL ? <>
       <link rel="canonical" href={canonical} />
       <link rel="alternate" hreflang="es" href={new URL(esPath, host)} />
       <link rel="alternate" hreflang="en" href={new URL('/en' + esPath, host)} />
